@@ -123,7 +123,7 @@ function EnquiryForm() {
     try {
       const result = await sendSchoolEnquiry(payload);
       if (result.sent) {
-        setStatus({ kind: "success", text: "Your enquiry has been sent. The school can now follow up using the contact details you provided." });
+        setStatus({ kind: "success", text: "Your enquiry was saved successfully. The school has not been notified automatically." });
         setDraft("");
         form.reset();
       } else {
