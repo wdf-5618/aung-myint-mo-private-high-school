@@ -206,7 +206,7 @@ function EnquiryForm() {
         </label>
 
         <button className="button button-dark form-submit" type="submit" disabled={submitting}>
-          {submitting ? "Preparing…" : "Prepare enquiry"} <ArrowIcon />
+          {submitting ? "Sending…" : "Send enquiry"} <ArrowIcon />
         </button>
         <p className="form-privacy">
           Only share information needed for the enquiry. This form does not store entries in the browser.
