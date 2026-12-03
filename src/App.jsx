@@ -109,10 +109,11 @@ function EnquiryForm() {
       classInterest: String(formData.get("classInterest") || "").trim(),
       preferredContact: String(formData.get("preferredContact") || "Phone"),
       message: String(formData.get("message") || "").trim(),
+      consent: formData.get("consent") === "on",
     };
 
-    if (!payload.parentName || !payload.phone || !payload.classInterest) {
-      setStatus({ kind: "error", text: "Please complete your name, phone number and class or level of interest." });
+    if (!payload.parentName || !payload.phone || !payload.classInterest || !payload.consent) {
+      setStatus({ kind: "error", text: "Please complete the required fields and confirm that the school may use your details to reply." });
       return;
     }
 
@@ -199,6 +200,10 @@ function EnquiryForm() {
             <textarea name="message" rows="4" maxLength="700" placeholder="Ask about enrolment, documents, fees, a visit or another question." />
           </label>
         </div>
+        <label className="consent-field">
+          <input type="checkbox" name="consent" required />
+          <span>I agree that the school may use these details to respond to this admissions enquiry.</span>
+        </label>
 
         <button className="button button-dark form-submit" type="submit" disabled={submitting}>
           {submitting ? "Preparing…" : "Prepare enquiry"} <ArrowIcon />
