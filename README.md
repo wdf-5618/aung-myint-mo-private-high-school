@@ -27,15 +27,22 @@ npm run build
 npm run preview
 \`\`\`
 
-## Enquiry endpoint
+## Enquiry storage (Supabase)
 
-Copy \`.env.example\` to \`.env.local\` and configure a secure, public HTTPS endpoint that accepts the enquiry JSON payload:
+The admissions form writes to the dedicated `school_admissions_enquiries` table when the two environment variables below are configured:
 
-\`\`\`env
-VITE_SCHOOL_ENQUIRY_ENDPOINT=
-\`\`\`
+```env
+VITE_SUPABASE_URL=https://ekkidlmvckzakpkexqng.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
 
-The frontend does not contain API keys or private credentials. The endpoint must validate, rate-limit, protect against spam, and route enquiries to an authorised school mailbox. Until an endpoint is configured, the form prepares copyable text and clearly tells the visitor that nothing was sent or stored.
+Copy `.env.example` to `.env.local` for local development and add the project's publishable key. The key is designed for browser use. The app must never contain a Supabase secret/service-role key.
+
+Row Level Security is enabled. The public role can insert valid admissions enquiries only; it cannot read, update or delete submissions. The schema migration is in `supabase/migrations/` and is synchronized across the three website repositories because they share one dedicated Supabase project.
+
+A successful response means the enquiry was stored in Supabase. It does not send an email notification. Without configuration, the form prepares copyable text and explicitly says nothing was sent or stored.
+
+Before public launch, add bot/spam protection, confirm the school's privacy notice and retention rules, configure authorised staff access to submissions, and test real delivery. Do not collect unnecessary information about students.
 
 ## Owner verification required before public launch
 
