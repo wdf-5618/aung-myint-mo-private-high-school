@@ -28,6 +28,20 @@ async function insertEnquiry(table, row) {
 }
 
 export async function sendSchoolEnquiry(payload) {
+  const phoneDigits = String(payload.phone || "").replace(/\D/g, "");
+  if (String(payload.parentName || "").trim().length < 2) {
+    throw new Error("Please enter the parent or guardian's full name.");
+  }
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    throw new Error("Please enter a valid phone number with 7 to 15 digits.");
+  }
+  if (String(payload.classInterest || "").trim().length < 2) {
+    throw new Error("Please enter the class or level you are asking about.");
+  }
+  if (payload.consent !== true) {
+    throw new Error("Please confirm that the school may use your details to reply.");
+  }
+
   return insertEnquiry("school_admissions_enquiries", {
     parent_name: payload.parentName,
     student_name: payload.studentName || null,
@@ -35,6 +49,6 @@ export async function sendSchoolEnquiry(payload) {
     class_interest: payload.classInterest,
     preferred_contact: payload.preferredContact,
     message: payload.message || "",
-    consent: payload.consent === true,
+    consent: true,
   });
 }
