@@ -1,28 +1,39 @@
-export async function sendSchoolEnquiry(payload) {
-  const endpoint = import.meta.env.VITE_SCHOOL_ENQUIRY_ENDPOINT;
+async function insertEnquiry(table, row) {
+  const projectUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\\/+$/, "");
+  const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-  if (!endpoint) {
-    return {
-      sent: false,
-      reason: "not-configured",
-    };
+  if (!projectUrl || !publishableKey) {
+    return { sent: false, reason: "not-configured" };
   }
 
-  const response = await fetch(endpoint, {
+  const response = await fetch(`${projectUrl}/rest/v1/${table}`, {
     method: "POST",
     headers: {
+      apikey: publishableKey,
       "Content-Type": "application/json",
+      Prefer: "return=minimal",
     },
-    body: JSON.stringify({
-      ...payload,
-      formName: "school-admissions-enquiry",
-      submittedAt: new Date().toISOString(),
-    }),
+    body: JSON.stringify(row),
   });
 
   if (!response.ok) {
-    throw new Error("The enquiry could not be sent. Please try again later.");
+    if (response.status === 429) {
+      throw new Error("Too many attempts. Please wait a moment and try again.");
+    }
+    throw new Error("The enquiry could not be submitted. Please try again later.");
   }
 
   return { sent: true };
+}
+
+export async function sendSchoolEnquiry(payload) {
+  return insertEnquiry("school_admissions_enquiries", {
+    parent_name: payload.parentName,
+    student_name: payload.studentName || null,
+    phone: payload.phone,
+    class_interest: payload.classInterest,
+    preferred_contact: payload.preferredContact,
+    message: payload.message || "",
+    consent: payload.consent === true,
+  });
 }
