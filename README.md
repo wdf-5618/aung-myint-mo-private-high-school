@@ -59,3 +59,8 @@ No authoritative school address, phone number, official email, grade/level list,
 - [ ] Connect the enquiry endpoint and test receipt, failure and spam handling.
 - [ ] Test with real school-provided content and approved assets.
 - [ ] Run browser checks across current desktop and mobile browsers.
+
+
+## Demo preview and staff inbox
+
+See [STAFF-ACCESS-AND-DEMO.md](./STAFF-ACCESS-AND-DEMO.md) for the sample-data notice, staff sign-in setup, owner assignment SQL and remaining production prerequisites. The public-facing preview is deliberately marked DEMO PREVIEW ONLY. Do not remove that banner or use its sample business data until the owner approves the replacement information.
