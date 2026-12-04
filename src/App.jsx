@@ -18,7 +18,7 @@ function ArrowIcon() {
   );
 }
 
-function Header() {
+function Header({ showStaff, setShowStaff }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -28,18 +28,22 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label={school.name + " home"}>
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="brand-copy">
-            <strong>{school.shortName}</strong>
-            <button className="staff-access-trigger" type="button" onClick={() => setShowStaff((value) => !value)}>{showStaff ? "Close staff access" : "Staff access"}</button>
-          <small>PRIVATE HIGH SCHOOL</small>
-          </span>
-        </a>
+        <div className="header-brand-group">
+          <a className="brand" href="#top" onClick={closeMenu} aria-label={school.name + " home"}>
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="brand-copy">
+              <strong>{school.shortName}</strong>
+              <small>PRIVATE HIGH SCHOOL</small>
+            </span>
+          </a>
+          <button className="staff-access-trigger" type="button" aria-expanded={showStaff} onClick={() => setShowStaff((value) => !value)}>
+            {showStaff ? "Close staff access" : "Staff access"}
+          </button>
+        </div>
 
         <button
           className="menu-toggle"
@@ -243,7 +247,7 @@ function App() {
         <strong>DEMO PREVIEW ONLY</strong>
         <span>Sample business details, programmes, menu items, prices and contacts. Not approved for real customer use.</span>
       </div>
-      <Header />
+      <Header showStaff={showStaff} setShowStaff={setShowStaff} />
       <main id="main">
         <section className="hero-section">
           <div className="hero-backdrop" aria-hidden="true">
