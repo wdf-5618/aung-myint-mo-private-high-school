@@ -1,11 +1,19 @@
 export const school = {
+  demoMode: true,
   name: "Aung Myint Mo Private High School",
   shortName: "Aung Myint Mo",
   tagline: "A considered start for a confident future.",
   introduction:
-    "A welcoming school experience is built through thoughtful teaching, steady guidance and a community that values every learner.",
+    "A welcoming school experience is built through thoughtful teaching, steady guidance and a community that values every learner. This preview includes sample information to show how the school's website could look when complete.",
   overview:
-    "Families deserve clear information when choosing a school. This site brings the essentials together and provides a direct route to ask about current learning options and admissions.",
+    "Families deserve clear information when choosing a school. This demo brings together a sample learning approach, illustrative school levels and a contact route. The school must approve all details before publication.",
+  contact: {
+    address: "No. 18, Example Lane, Sample Township, Yangon, Myanmar (sample address)",
+    phone: "+95 9 XXX XXX XXX (sample phone)",
+    email: "admissions@aungmyintmo.example (sample email)",
+    hours: "Monday–Friday, 8:00 AM–4:00 PM; Saturday, 8:00 AM–12:00 PM (sample hours)",
+  },
+  sampleLevels: ["Primary level (sample)", "Middle school (sample)", "High school (sample)"],
   approach: [
     {
       number: "01",
@@ -29,33 +37,33 @@ export const school = {
   admissions: [
     {
       number: "01",
-      title: "Start a conversation",
+      title: "Explore learning levels",
       description:
-        "Tell the school a little about the learner and the class or level you are enquiring about.",
+        "Sample levels for this preview: Primary, Middle School and High School. The school must confirm the grades it actually offers.",
     },
     {
       number: "02",
-      title: "Confirm current details",
+      title: "Ask about admission",
       description:
-        "Ask the school directly about available places, requirements, fees and important dates.",
+        "Contact the school to confirm current places, entry requirements, fees, documents and important dates.",
     },
     {
       number: "03",
-      title: "Plan the next step",
+      title: "Arrange a conversation",
       description:
-        "The school can explain the appropriate next step for your family and the learner.",
+        "The school can explain the appropriate next step for the family and learner.",
     },
   ],
   faqs: [
     {
       question: "Which classes or levels are currently accepting students?",
       answer:
-        "Class availability can change. Please enquire directly so the school can confirm the current levels and available places.",
+        "This demo shows sample Primary, Middle School and High School levels only. The school must confirm the actual grades, curriculum and available places before publication.",
     },
     {
       question: "How can I find out about fees and required documents?",
       answer:
-        "Fees, required documents and admission dates have not been published on this site. Please request the latest official information from the school before making a decision.",
+        "Fees, required documents and admission dates are not represented as official in this preview. Please request the latest approved information from the school.",
     },
     {
       question: "Can I arrange a school visit?",
