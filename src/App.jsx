@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { school } from "./content.js";
 import { sendSchoolEnquiry } from "./lib/enquiry.js";
+import StaffInbox from "./components/StaffInbox.jsx";
 
 const navItems = [
   ["Our approach", "#approach"],
@@ -35,7 +36,8 @@ function Header() {
           </span>
           <span className="brand-copy">
             <strong>{school.shortName}</strong>
-            <small>PRIVATE HIGH SCHOOL</small>
+            <button className="staff-access-trigger" type="button" onClick={() => setShowStaff((value) => !value)}>{showStaff ? "Close staff access" : "Staff access"}</button>
+          <small>PRIVATE HIGH SCHOOL</small>
           </span>
         </a>
 
@@ -233,9 +235,14 @@ function EnquiryForm() {
 
 function App() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [showStaff, setShowStaff] = useState(false);
 
   return (
     <div id="top" className="app-shell">
+      <div className="demo-preview-banner" role="note">
+        <strong>DEMO PREVIEW ONLY</strong>
+        <span>Sample business details, programmes, menu items, prices and contacts. Not approved for real customer use.</span>
+      </div>
       <Header />
       <main id="main">
         <section className="hero-section">
@@ -385,8 +392,11 @@ function App() {
               <div className="contact-detail">
                 <span className="contact-symbol" aria-hidden="true">✳</span>
                 <div>
-                  <strong>Official contact details</strong>
-                  <p>School address, telephone and admissions email still need to be confirmed by the school owner.</p>
+                  <strong>Sample contact details · demo only</strong>
+                  <p><b>Address:</b> {school.contact.address}</p>
+                  <p><b>Phone:</b> {school.contact.phone}</p>
+                  <p><b>Email:</b> {school.contact.email}</p>
+                  <p><b>Hours:</b> {school.contact.hours}</p>
                 </div>
               </div>
             </div>
@@ -394,7 +404,7 @@ function App() {
           </div>
         </section>
       </main>
-
+      {showStaff && <StaffInbox siteKey="school" table="school_admissions_enquiries" siteName="Aung Myint Mo" fields={[{"key":"created_at","label":"Submitted"},{"key":"parent_name","label":"Parent / guardian"},{"key":"student_name","label":"Student"},{"key":"phone","label":"Phone"},{"key":"class_interest","label":"Class / level"},{"key":"preferred_contact","label":"Preferred contact"},{"key":"message","label":"Message"}]} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <a className="footer-brand" href="#top">{school.name}</a>
