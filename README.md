@@ -40,7 +40,7 @@ Copy `.env.example` to `.env.local` for local development and add the project's 
 
 Row Level Security is enabled. Public visitors can insert valid admissions enquiries only; they cannot read, update or delete submissions. Authenticated staff access is scoped through `client_site_admins` and the `school` site key. The migration is in `supabase/migrations/` and is shared across the three repositories because they use one dedicated Supabase project.
 
-The owner account has not yet been created or assigned, and there is no owner inbox UI or email notification yet. A successful response means the enquiry is stored in Supabase; it does not mean the school has been notified. Without the environment variables, the form prepares copyable text and explicitly says nothing was sent or stored.
+The site now includes a staff inbox screen with synthetic sample records for preview and a password sign-in flow for the authorised school account. The school owner account has not yet been created or assigned. Live inbox access requires a real Supabase Auth user and a trusted administrator to assign the `school` site key in `client_site_admins`. Email notifications are not configured. A successful response means the enquiry is stored in Supabase; it does not mean the school has been notified. Without the environment variables, the form prepares copyable text and explicitly says nothing was sent or stored.
 
 Before public launch, invite the school's authorised staff account, assign its `school` access, build/test the staff inbox, add bot/spam protection, publish an owner-approved privacy notice and retention policy, and test real submissions. Do not collect unnecessary information about students.
 
